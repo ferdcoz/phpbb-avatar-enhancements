@@ -26,6 +26,15 @@ const { chromium } = require(playwrightModule);
   });
 
   try {
+    const prosilverColdUrl = new URL('index.php', baseUrl);
+    prosilverColdUrl.searchParams.set('style', prosilverStyleId);
+    const prosilverColdResponse = await page.goto(prosilverColdUrl.toString(), { waitUntil: 'networkidle', timeout: 30000 });
+    const prosilverColdResult = await page.evaluate(() => ({
+      fatalError: /Fatal error|Twig\\Error\\LoaderError/.test(document.body.textContent || ''),
+      avatarCount: document.querySelectorAll('.lastpost-avatar .avatar').length,
+      extensionCssLoaded: [...document.styleSheets].some((sheet) => sheet.href && sheet.href.includes('avatarenhancements.css')),
+    }));
+
     const url = new URL('index.php', baseUrl);
     url.searchParams.set('style', styleId);
     const response = await page.goto(url.toString(), { waitUntil: 'networkidle', timeout: 30000 });
@@ -105,6 +114,10 @@ const { chromium } = require(playwrightModule);
     });
 
     const failures = [];
+    if (!prosilverColdResponse || prosilverColdResponse.status() !== 200) failures.push(`ProSilver cold start HTTP ${prosilverColdResponse ? prosilverColdResponse.status() : 'no response'}`);
+    if (prosilverColdResult.fatalError) failures.push('ProSilver cold start triggered a fatal template error');
+    if (prosilverColdResult.avatarCount) failures.push('Avatar markup leaked into ProSilver on cold start');
+    if (prosilverColdResult.extensionCssLoaded) failures.push('Extension CSS leaked into ProSilver on cold start');
     if (!response || response.status() !== 200) failures.push(`HTTP ${response ? response.status() : 'no response'}`);
     if (!result.rowsWithPosts) failures.push('No forum rows with posts found');
     if (result.avatarCount !== result.rowsWithPosts) failures.push('Not every populated forum row has an avatar');
@@ -131,7 +144,7 @@ const { chromium } = require(playwrightModule);
     if (pageErrors.length) failures.push(`${pageErrors.length} page error(s)`);
     if (failedResources.length) failures.push(`${failedResources.length} failed local resource(s)`);
 
-    console.log(JSON.stringify({ modernIndexDesktop: result, modernIndexMobile: mobileResult, prosilverIndex: prosilverResult, modernTopicDesktop: topicDesktopResult, modernTopicMobile: topicMobileResult, pageErrors, failedResources, failures }, null, 2));
+    console.log(JSON.stringify({ prosilverColdStart: prosilverColdResult, modernIndexDesktop: result, modernIndexMobile: mobileResult, prosilverIndex: prosilverResult, modernTopicDesktop: topicDesktopResult, modernTopicMobile: topicMobileResult, pageErrors, failedResources, failures }, null, 2));
     if (failures.length) process.exitCode = 1;
   } finally {
     await context.close();

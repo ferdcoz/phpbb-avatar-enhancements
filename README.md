@@ -3,6 +3,8 @@
 Extensión de phpBB 3.3 creada por Fernando Coz. Mejora los avatares del estilo
 Moderno en los listados de foros y dentro de los temas.
 
+Versión actual: `1.0.1`.
+
 ## Comportamiento
 
 - Usa el avatar real cuando está disponible.

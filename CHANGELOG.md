@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 1.0.1 — 2026-08-27
+
+- Se mueven las plantillas y la hoja de estilo a `styles/all` para que phpBB
+  registre siempre el namespace Twig de la extensión.
+- La salida y el CSS continúan activándose únicamente con el estilo Moderno.
+- Se evita un error fatal al abrir Prosilver después de regenerar la caché.
+
 ## 1.0.0 — 2026-08-27
 
 - Primera versión.

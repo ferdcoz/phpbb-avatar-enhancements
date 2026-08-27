@@ -106,7 +106,7 @@ class listener implements EventSubscriberInterface
     public function add_global_template_vars()
     {
         $this->template->assign_var(
-            'S_AVATAR_ENHANCEMENTS_DEFAULT_POST_AVATAR',
+            'S_AVATAR_ENHANCEMENTS',
             $this->should_display()
         );
     }
