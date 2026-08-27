@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+*.php text diff=php
+*.yml text
+*.json text
+*.md text

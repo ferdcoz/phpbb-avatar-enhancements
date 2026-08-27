@@ -1,0 +1,9 @@
+{% if forumrow.S_LAST_POST_AVATAR %}
+<span class="lastpost-avatar" aria-hidden="true">
+    {% if forumrow.LAST_POSTER_AVATAR %}
+        {{ forumrow.LAST_POSTER_AVATAR|raw }}
+    {% else %}
+        <img class="avatar" src="{{ T_THEME_PATH }}/images/no_avatar.svg" width="16" height="16" alt="" />
+    {% endif %}
+</span>
+{% endif %}

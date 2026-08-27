@@ -1,0 +1,9 @@
+services:
+    ferdcoz.lastpostavatar.listener:
+        class: ferdcoz\lastpostavatar\event\listener
+        arguments:
+            - '@dbal.conn'
+            - '@config'
+            - '@user'
+        tags:
+            - { name: event.listener }

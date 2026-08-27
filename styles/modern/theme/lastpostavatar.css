@@ -1,0 +1,13 @@
+.lastpost-avatar {
+    display: inline-block;
+    height: 16px;
+    line-height: 16px;
+    vertical-align: sub;
+    white-space: nowrap;
+}
+
+.lastpost-avatar .avatar {
+    height: 16px;
+    object-fit: cover;
+    width: 16px;
+}
