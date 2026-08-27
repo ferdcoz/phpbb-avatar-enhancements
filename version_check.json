@@ -2,8 +2,8 @@
     "stable": {
         "1.0": {
             "current": "1.0.0",
-            "download": "https://github.com/ferdcoz/phpbb-last-post-avatar/releases/tag/v1.0.0",
-            "announcement": "https://github.com/ferdcoz/phpbb-last-post-avatar/releases/tag/v1.0.0",
+            "download": "https://github.com/ferdcoz/phpbb-avatar-enhancements/releases/tag/v1.0.0",
+            "announcement": "https://github.com/ferdcoz/phpbb-avatar-enhancements/releases/tag/v1.0.0",
             "eol": null,
             "security": false
         }

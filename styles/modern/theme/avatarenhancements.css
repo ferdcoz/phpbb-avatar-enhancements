@@ -1,0 +1,31 @@
+.lastpost-avatar {
+    display: inline-block;
+    height: 16px;
+    line-height: 16px;
+    vertical-align: sub;
+    white-space: nowrap;
+}
+
+.lastpost-avatar .avatar {
+    height: 16px;
+    object-fit: cover;
+    width: 16px;
+}
+
+.section-viewtopic .postprofile dt.no-avatar .avatar-container::before {
+    content: none;
+    display: none;
+}
+
+.section-viewtopic .default-post-avatar img {
+    height: 80px;
+    object-fit: contain;
+    width: 80px;
+}
+
+@media (max-width: 700px) {
+    .section-viewtopic .default-post-avatar img {
+        height: 32px;
+        width: 32px;
+    }
+}

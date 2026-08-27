@@ -1,16 +1,17 @@
 <?php
 
 /**
- * Last Post Avatar extension for phpBB.
+ * Avatar Enhancements extension for phpBB.
  *
  * @copyright (c) 2026 Fernando Coz
  * @license GNU General Public License, version 2 (GPL-2.0)
  */
 
-namespace ferdcoz\lastpostavatar\event;
+namespace ferdcoz\avatarenhancements\event;
 
 use phpbb\config\config;
 use phpbb\db\driver\driver_interface;
+use phpbb\template\template;
 use phpbb\user;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -25,14 +26,18 @@ class listener implements EventSubscriberInterface
     /** @var user */
     protected $user;
 
+    /** @var template */
+    protected $template;
+
     /** @var array<int, array<string, mixed>> */
     protected $avatars = array();
 
-    public function __construct(driver_interface $db, config $config, user $user)
+    public function __construct(driver_interface $db, config $config, user $user, template $template)
     {
         $this->db = $db;
         $this->config = $config;
         $this->user = $user;
+        $this->template = $template;
     }
 
     public static function getSubscribedEvents()
@@ -40,6 +45,7 @@ class listener implements EventSubscriberInterface
         return array(
             'core.display_forums_before' => 'load_avatars',
             'core.display_forums_modify_template_vars' => 'add_template_vars',
+            'core.page_header' => 'add_global_template_vars',
         );
     }
 
@@ -95,6 +101,14 @@ class listener implements EventSubscriberInterface
         $forum_row['S_LAST_POST_AVATAR'] = $show_avatar;
         $forum_row['LAST_POSTER_AVATAR'] = $avatar;
         $event['forum_row'] = $forum_row;
+    }
+
+    public function add_global_template_vars()
+    {
+        $this->template->assign_var(
+            'S_AVATAR_ENHANCEMENTS_DEFAULT_POST_AVATAR',
+            $this->should_display()
+        );
     }
 
     protected function should_display()

@@ -1,8 +1,7 @@
-# Last Post Avatar
+# Avatar Enhancements
 
-Extensión de phpBB 3.3 creada por Fernando Coz. Muestra una miniatura de
-16 × 16 px del autor del último mensaje junto a su nombre en los listados de
-foros del estilo Moderno.
+Extensión de phpBB 3.3 creada por Fernando Coz. Mejora los avatares del estilo
+Moderno en los listados de foros y dentro de los temas.
 
 ## Comportamiento
 
@@ -15,6 +14,10 @@ foros del estilo Moderno.
 - Obtiene los usuarios necesarios mediante una única consulta por listado, sin
   consultas individuales por foro.
 - No agrega salida ni consultas cuando el estilo activo no es `modern`.
+- Convierte el avatar predeterminado de los mensajes en una imagen real,
+  enlazada al perfil para usuarios registrados.
+- Mantiene el tamaño de referencia: 80 × 80 px en escritorio y 32 × 32 px en
+  móvil.
 
 ## Requisitos
 
@@ -24,9 +27,9 @@ foros del estilo Moderno.
 
 ## Instalación
 
-1. Copiar el paquete a `ext/ferdcoz/lastpostavatar`.
+1. Copiar el paquete a `ext/ferdcoz/avatarenhancements`.
 2. Abrir **ACP → Personalizar → Administrar extensiones**.
-3. Habilitar **Last Post Avatar**.
+3. Habilitar **Avatar Enhancements**.
 4. Purgar la caché de phpBB.
 
 ## Licencia

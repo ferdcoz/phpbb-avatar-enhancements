@@ -1,8 +1,8 @@
 {
-    "name": "ferdcoz/lastpostavatar",
+    "name": "ferdcoz/avatarenhancements",
     "type": "phpbb-extension",
-    "description": "Displays the last poster avatar beside the username in phpBB forum lists when using the Moderno style.",
-    "homepage": "https://github.com/ferdcoz/phpbb-last-post-avatar",
+    "description": "Adds last-poster thumbnails and real default post avatars to the phpBB Moderno style.",
+    "homepage": "https://github.com/ferdcoz/phpbb-avatar-enhancements",
     "version": "1.0.0",
     "time": "2026-08-27",
     "license": "GPL-2.0-only",
@@ -20,17 +20,17 @@
     },
     "autoload": {
         "psr-4": {
-            "ferdcoz\\lastpostavatar\\": ""
+            "ferdcoz\\avatarenhancements\\": ""
         }
     },
     "extra": {
-        "display-name": "Last Post Avatar",
+        "display-name": "Avatar Enhancements",
         "soft-require": {
             "phpbb/phpbb": ">=3.3.0,<3.4.0@dev"
         },
         "version-check": {
             "host": "raw.githubusercontent.com",
-            "directory": "/ferdcoz/phpbb-last-post-avatar/main",
+            "directory": "/ferdcoz/phpbb-avatar-enhancements/main",
             "filename": "version_check.json",
             "ssl": true
         }

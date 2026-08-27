@@ -1,9 +1,10 @@
 services:
-    ferdcoz.lastpostavatar.listener:
-        class: ferdcoz\lastpostavatar\event\listener
+    ferdcoz.avatarenhancements.listener:
+        class: ferdcoz\avatarenhancements\event\listener
         arguments:
             - '@dbal.conn'
             - '@config'
             - '@user'
+            - '@template'
         tags:
             - { name: event.listener }

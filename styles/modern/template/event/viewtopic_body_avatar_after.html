@@ -1,0 +1,7 @@
+{% if S_AVATAR_ENHANCEMENTS_DEFAULT_POST_AVATAR and not postrow.POSTER_AVATAR %}
+    {% if postrow.U_POST_AUTHOR %}
+        <a href="{{ postrow.U_POST_AUTHOR }}" class="avatar default-post-avatar"><img src="{{ T_THEME_PATH }}/images/no_avatar.svg" width="80" height="80" alt="{{ lang('USER_AVATAR') }}" /></a>
+    {% else %}
+        <span class="avatar default-post-avatar"><img src="{{ T_THEME_PATH }}/images/no_avatar.svg" width="80" height="80" alt="{{ lang('USER_AVATAR') }}" /></span>
+    {% endif %}
+{% endif %}
