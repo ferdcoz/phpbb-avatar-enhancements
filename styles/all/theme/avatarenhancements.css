@@ -1,14 +1,15 @@
 .lastpost-avatar {
-    display: inline-block;
-    height: 16px;
-    line-height: 16px;
-    vertical-align: sub;
+    display: inline;
+    line-height: inherit;
+    vertical-align: baseline;
     white-space: nowrap;
 }
 
 .lastpost-avatar .avatar {
+    display: inline;
     height: 16px;
     object-fit: cover;
+    vertical-align: sub;
     width: 16px;
 }
 

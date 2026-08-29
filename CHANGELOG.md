@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 1.1.0 — 2026-08-29
+
+- Se agregan miniaturas del último autor a los listados de temas de Moderno.
+- Los avatares necesarios se obtienen mediante una única consulta agrupada por
+  página de foro.
+- Se corrige el doble desplazamiento vertical de las miniaturas del índice.
+- Se expone el asunto del último mensaje truncado para conservar la composición
+  compacta del estilo.
+
 ## 1.0.1 — 2026-08-27
 
 - Se mueven las plantillas y la hoja de estilo a `styles/all` para que phpBB

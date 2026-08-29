@@ -3,7 +3,7 @@
 Extensión de phpBB 3.3 creada por Fernando Coz. Mejora los avatares del estilo
 Moderno en los listados de foros y dentro de los temas.
 
-Versión actual: `1.0.1`.
+Versión actual: `1.1.0`.
 
 ## Comportamiento
 
@@ -14,7 +14,8 @@ Versión actual: `1.0.1`.
 - No agrega enlaces ni texto alternativo redundante a la miniatura.
 - No altera la vista móvil, donde Moderno oculta la columna de último mensaje.
 - Obtiene los usuarios necesarios mediante una única consulta por listado, sin
-  consultas individuales por foro.
+  consultas individuales por foro o tema.
+- Mantiene las miniaturas de 16 × 16 px en el índice y en los listados de temas.
 - No agrega salida ni consultas cuando el estilo activo no es `modern`.
 - Convierte el avatar predeterminado de los mensajes en una imagen real,
   enlazada al perfil para usuarios registrados.

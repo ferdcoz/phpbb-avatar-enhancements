@@ -55,8 +55,36 @@ const { chromium } = require(playwrightModule);
       };
     });
 
+    const viewforumUrl = new URL('viewforum.php?f=5', baseUrl);
+    viewforumUrl.searchParams.set('style', styleId);
+    const viewforumResponse = await page.goto(viewforumUrl.toString(), { waitUntil: 'networkidle', timeout: 30000 });
+    const viewforumResult = await page.evaluate(() => {
+      const rows = [...document.querySelectorAll('li.row dd.lastpost')]
+        .filter((lastpost) => lastpost.querySelector('time'));
+      const avatars = rows.map((lastpost) => lastpost.querySelector('.lastpost-avatar .avatar'));
+
+      return {
+        rowsWithPosts: rows.length,
+        avatarCount: avatars.filter(Boolean).length,
+        allAre16Pixels: avatars.every((avatar) => avatar && Math.round(avatar.getBoundingClientRect().width) === 16 && Math.round(avatar.getBoundingClientRect().height) === 16),
+        allAreDecorative: avatars.every((avatar) => avatar && avatar.getAttribute('alt') === ''),
+        allHaveLinkedSubject: rows.every((lastpost) => Boolean(lastpost.querySelector('a[href*="viewtopic.php"] .fa-external-link'))),
+        allHaveCalendar: rows.every((lastpost) => Boolean(lastpost.querySelector('.fa-calendar-o'))),
+        allHaveSmallDate: rows.every((lastpost) => Boolean(lastpost.querySelector('small time'))),
+        allAvatarsCentered: rows.every((lastpost) => {
+          const avatar = lastpost.querySelector('.lastpost-avatar .avatar');
+          const author = lastpost.querySelector('.username, .username-coloured');
+          if (!avatar || !author) return false;
+          const avatarRect = avatar.getBoundingClientRect();
+          const authorRect = author.getBoundingClientRect();
+          return Math.abs((avatarRect.top + avatarRect.height / 2) - (authorRect.top + authorRect.height / 2)) <= 1;
+        }),
+        horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      };
+    });
+
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.reload({ waitUntil: 'networkidle', timeout: 30000 });
+    await page.goto(url.toString(), { waitUntil: 'networkidle', timeout: 30000 });
     const mobileResult = await page.evaluate(() => ({
       avatarsInDom: document.querySelectorAll('.lastpost-avatar .avatar').length,
       allLastPostColumnsHidden: [...document.querySelectorAll('dd.lastpost')]
@@ -126,6 +154,15 @@ const { chromium } = require(playwrightModule);
     if (!result.noneAreLinked) failures.push('An avatar is unexpectedly linked');
     if (!result.extensionCssLoaded) failures.push('Extension CSS is missing');
     if (result.horizontalOverflow) failures.push('Horizontal overflow detected');
+    if (!viewforumResponse || viewforumResponse.status() !== 200) failures.push(`Viewforum HTTP ${viewforumResponse ? viewforumResponse.status() : 'no response'}`);
+    if (!viewforumResult.rowsWithPosts) failures.push('No populated topic rows found');
+    if (viewforumResult.avatarCount !== viewforumResult.rowsWithPosts) failures.push('Not every populated topic row has an avatar');
+    if (!viewforumResult.allAre16Pixels) failures.push('A topic-row avatar is not 16x16');
+    if (!viewforumResult.allAreDecorative) failures.push('A topic-row avatar alt text is not empty');
+    if (!viewforumResult.allHaveLinkedSubject) failures.push('A topic row has no linked last-post subject or leading arrow');
+    if (!viewforumResult.allHaveCalendar || !viewforumResult.allHaveSmallDate) failures.push('A topic row is missing compact calendar date metadata');
+    if (!viewforumResult.allAvatarsCentered) failures.push('A topic-row avatar is not vertically centered with its author');
+    if (viewforumResult.horizontalOverflow) failures.push('Viewforum horizontal overflow detected');
     if (!mobileResult.allLastPostColumnsHidden) failures.push('A last-post column is visible on mobile');
     if (mobileResult.horizontalOverflow) failures.push('Mobile horizontal overflow detected');
     if (prosilverResult.avatarCount) failures.push('Avatar markup leaked into prosilver');
@@ -144,7 +181,7 @@ const { chromium } = require(playwrightModule);
     if (pageErrors.length) failures.push(`${pageErrors.length} page error(s)`);
     if (failedResources.length) failures.push(`${failedResources.length} failed local resource(s)`);
 
-    console.log(JSON.stringify({ prosilverColdStart: prosilverColdResult, modernIndexDesktop: result, modernIndexMobile: mobileResult, prosilverIndex: prosilverResult, modernTopicDesktop: topicDesktopResult, modernTopicMobile: topicMobileResult, pageErrors, failedResources, failures }, null, 2));
+    console.log(JSON.stringify({ prosilverColdStart: prosilverColdResult, modernIndexDesktop: result, modernViewforumDesktop: viewforumResult, modernIndexMobile: mobileResult, prosilverIndex: prosilverResult, modernTopicDesktop: topicDesktopResult, modernTopicMobile: topicMobileResult, pageErrors, failedResources, failures }, null, 2));
     if (failures.length) process.exitCode = 1;
   } finally {
     await context.close();
